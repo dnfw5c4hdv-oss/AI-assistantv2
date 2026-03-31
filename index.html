@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Code API Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="badge">2026 Edition</p>
+        <h1>Chuong Trinh API Key Cho AI Ho Tro Code & Fix Code</h1>
+        <p class="subtitle">
+          Tong hop cac nen tang AI lap trinh manh hien nay va cach tich hop API key
+          vao ung dung cua ban.
+        </p>
+        <a class="cta" href="#tools">Xem Cong Cu</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section panel">
+        <h2>Ket Noi Server</h2>
+        <p>Neu server khong cung domain, hay nhap URL server backend ben duoi.</p>
+        <form id="serverForm" class="chat-form">
+          <label>
+            Server URL
+            <input
+              id="serverUrl"
+              type="text"
+              placeholder="Mac dinh: http://localhost:8080"
+            />
+          </label>
+          <button type="submit">Luu Cau Hinh Ket Noi</button>
+        </form>
+        <p id="serverStatus" class="status-badge">Dang kiem tra ket noi...</p>
+      </section>
+
+      <section id="tools" class="section">
+        <h2>Top AI API Dang Duoc Dung Nhieu</h2>
+        <div id="toolGrid" class="grid"></div>
+      </section>
+
+      <section class="section">
+        <h2>Checklist Chon API Phu Hop</h2>
+        <ul class="checklist">
+          <li>Do chinh xac khi sinh code va sua bug trong du an that</li>
+          <li>Do on dinh khi goi API (rate limit, timeout, fallback)</li>
+          <li>Chi phi token va kha nang scale theo team</li>
+          <li>Ho tro function calling, JSON mode, tool use</li>
+          <li>Chinh sach bao mat du lieu va compliance</li>
+        </ul>
+      </section>
+
+      <section class="section panel">
+        <h2>Quan Ly API Key (Server Side)</h2>
+        <p>
+          API key duoc gui vao backend va chi hien thi dang da mask. Frontend khong luu key
+          thuan van ban.
+        </p>
+        <form id="keyForm">
+          <label>
+            Nha cung cap
+            <select id="provider" required>
+              <option value="">-- Chon --</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="google">Google Gemini</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="ollama">Ollama (Local)</option>
+              <option value="local">Local Basic (No Key)</option>
+            </select>
+          </label>
+
+          <label>
+            API Key
+            <input id="apiKey" type="password" placeholder="vd: sk-..." required />
+          </label>
+
+          <button type="submit">Luu Key</button>
+        </form>
+        <p id="keyHint">Ghi chu: che do Local/Ollama khong can API key.</p>
+
+        <div id="savedKeys" class="saved-keys"></div>
+      </section>
+
+      <section class="section panel">
+        <h2>Test Prompt Code/Fix Code</h2>
+        <p>Nhap yeu cau de thu AI sinh code, sua bug, hoac giai thich loi.</p>
+        <form id="chatForm" class="chat-form">
+          <label>
+            Provider
+            <select id="chatProvider" required>
+              <option value="">-- Chon --</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="google">Google Gemini</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="ollama">Ollama (Local)</option>
+              <option value="local">Local Basic (No Key)</option>
+            </select>
+          </label>
+          <label>
+            Prompt
+            <textarea
+              id="promptInput"
+              rows="7"
+              placeholder="Vi du: Hay fix loi null pointer trong doan code Java sau..."
+              required
+            ></textarea>
+          </label>
+          <button type="submit">Gui Prompt</button>
+        </form>
+        <pre id="resultBox" class="result-box">Ket qua se hien thi o day...</pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Luu y: "manh nhat" thay doi theo tung bai toan. Nen benchmark tren codebase
+          cua chinh ban truoc khi chon.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+ 
